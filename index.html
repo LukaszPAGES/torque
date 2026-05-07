@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -428,88 +429,17 @@
       line-height:1.8;
     }
 
-    /* ==================== MOBILE MENU ==================== */
-
-.menu-toggle {
-  display: none;
-  font-size: 1.8rem;
-  cursor: pointer;
-  color: #fff;
-  z-index: 1001;
-}
-
-/* Główny mobile menu - wysuwane z prawej */
-@media (max-width: 992px) {
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .menu {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 280px;
-    height: 100vh;
-    background: #111722;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 45px;
-    transition: 0.4s ease;
-    z-index: 1000;
-    border-left: 1px solid rgba(255,255,255,.1);
-    box-shadow: -5px 0 20px rgba(0,0,0,0.4);
-  }
-
-  .menu.active {
-    right: 0;
-  }
-
-  .menu a {
-    font-size: 1.15rem;
-    font-weight: 500;
-  }
-
-  /* Nakładka przy otwartym menu */
-  .menu::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.75);
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.3s;
-    z-index: -1;
-  }
-
-  .menu.active::before {
-    opacity: 1;
-    pointer-events: all;
-  }
-}
-
-/* Dodatkowe poprawki dla bardzo małych telefonów */
-@media (max-width: 480px) {
-  .menu {
-    width: 260px;
-  }
-  
-  .menu a {
-    font-size: 1.05rem;
-  }
-}
-
-    /* HAMBURGER */
+    /* ================= MOBILE MENU ================= */
 
 .menu-toggle{
   display:none;
   font-size:2rem;
   cursor:pointer;
   color:#fff;
+  z-index:2001;
 }
 
-/* TABLET */
+/* TABLET + MOBILE */
 
 @media(max-width:950px){
 
@@ -557,6 +487,100 @@
   .hero-bottom{
     gap:25px;
   }
+
+  /* MENU */
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:260px;
+    height:100vh;
+    background:#111722;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    transition:.4s ease;
+    z-index:2000;
+    border-left:1px solid rgba(255,255,255,.08);
+  }
+
+  .menu.active{
+    right:0;
+  }
+
+  .menu a{
+    font-size:1.1rem;
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .hero{
+    text-align:left;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.1;
+  }
+
+  .hero-bottom{
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .hero-box{
+    width:100%;
+  }
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .gallery-item img{
+    height:240px;
+  }
+
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.1rem;
+  }
+
+  .hero{
+    padding-top:110px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .floating-info{
+    position:relative;
+    left:0;
+    bottom:0;
+    margin-top:20px;
+    width:100%;
+  }
+
+  .menu{
+    width:100%;
+  }
+
 }
 
 /* MOBILE */
@@ -1027,21 +1051,29 @@
       lightbox.classList.remove("active");
     });
 
-    // MOBILE MENU
-
-const menuToggle = document.getElementById("menu-toggle");
+    const menuToggle = document.getElementById("menu-toggle");
 const menu = document.querySelector(".menu");
 
 menuToggle.addEventListener("click", () => {
   menu.classList.toggle("active");
+
+  // ikonka X
+  if(menu.classList.contains("active")){
+    menuToggle.innerHTML = "✕";
+  } else {
+    menuToggle.innerHTML = "☰";
+  }
 });
 
-// zamykanie po kliknięciu
+// zamykanie po kliknięciu linku
 
 document.querySelectorAll(".menu a").forEach(link => {
 
   link.addEventListener("click", () => {
+
     menu.classList.remove("active");
+    menuToggle.innerHTML = "☰";
+
   });
 
 });
