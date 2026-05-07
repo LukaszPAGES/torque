@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Serwis Torque</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#080b11;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    section{
+      padding:120px 8%;
+      scroll-margin-top:120px;
+    }
+
+    .container{
+      max-width:1300px;
+      margin:auto;
+    }
+
+    /* MENU */
+
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:999;
+      background:rgba(8,11,17,.85);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    nav{
+      max-width:1400px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+    }
+
+    .logo{
+      font-size:1.4rem;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+
+    .logo span{
+      color:#ffb400;
+    }
+
+    .menu{
+      display:flex;
+      gap:35px;
+    }
+
+    .menu a{
+      position:relative;
+      color:#c7c7c7;
+      transition:.3s;
+      font-weight:500;
+    }
+
+    .menu a.active,
+    .menu a:hover{
+      color:#ffb400;
+    }
+
+    .menu a.active::after{
+      content:"";
+      position:absolute;
+      bottom:-8px;
+      left:0;
+      width:100%;
+      height:2px;
+      background:#ffb400;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+      linear-gradient(to right, rgba(8,11,17,.95), rgba(8,11,17,.55)),
+      url('https://images.unsplash.com/photo-1486006920555-c77dcf18193c?q=80&w=1800&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      position:relative;
+    }
+
+    .hero-content{
+      max-width:760px;
+    }
+
+    .hero small{
+      color:#ffb400;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-weight:700;
+    }
+
+    .hero h1{
+      font-size:clamp(3rem,8vw,6rem);
+      line-height:1;
+      margin:20px 0;
+    }
+
+    .hero p{
+      color:#c5c5c5;
+      font-size:1.1rem;
+      line-height:1.8;
+      max-width:650px;
+    }
+
+    .hero-bottom{
+      margin-top:50px;
+      display:flex;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-box{
+      border-left:3px solid #ffb400;
+      padding-left:18px;
+    }
+
+    .hero-box h3{
+      font-size:2rem;
+      margin-bottom:5px;
+    }
+
+    .hero-box span{
+      color:#b7b7b7;
+    }
+
+    /* TITLES */
+
+    .section-title{
+      margin-bottom:70px;
+    }
+
+    .section-title span{
+      color:#ffb400;
+      text-transform:uppercase;
+      letter-spacing:3px;
+      font-size:.8rem;
+      font-weight:700;
+    }
+
+    .section-title h2{
+      margin-top:15px;
+      font-size:clamp(2rem,5vw,3.5rem);
+    }
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about-text p{
+      color:#c7c7c7;
+      line-height:1.9;
+      margin-bottom:25px;
+    }
+
+    .about-image{
+      position:relative;
+    }
+
+    .about-image img{
+      border-radius:25px;
+      height:650px;
+      object-fit:cover;
+    }
+
+    .floating-info{
+      position:absolute;
+      bottom:30px;
+      left:-30px;
+      background:#111722;
+      padding:25px;
+      border-radius:18px;
+      width:260px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .floating-info h3{
+      color:#ffb400;
+      font-size:2rem;
+      margin-bottom:8px;
+    }
+
+    /* WHY */
+
+    .why{
+      background:#0d121b;
+    }
+
+    .why-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+    }
+
+    .why-item{
+      padding:30px 0;
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+
+    .why-item h3{
+      margin:18px 0;
+      font-size:1.4rem;
+    }
+
+    .why-item p{
+      color:#bcbcbc;
+      line-height:1.8;
+    }
+
+    .number{
+      font-size:3rem;
+      font-weight:800;
+      color:#1d2635;
+    }
+
+    /* OFFER */
+
+    .offer-layout{
+      display:grid;
+      gap:60px;
+    }
+
+    .offer-row{
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:40px;
+      align-items:center;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      padding-bottom:45px;
+    }
+
+    .offer-row:last-child{
+      border:none;
+    }
+
+    .offer-row h3{
+      font-size:2rem;
+      color:#ffb400;
+    }
+
+    .offer-row p{
+      color:#c7c7c7;
+      line-height:1.9;
+      font-size:1.05rem;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      background:#0d121b;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+
+    .gallery-item{
+      overflow:hidden;
+      border-radius:22px;
+      cursor:pointer;
+      position:relative;
+    }
+
+    .gallery-item img{
+      height:280px;
+      object-fit:cover;
+      transition:.5s;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.08);
+    }
+
+    .gallery-item::after{
+      content:"+";
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:4rem;
+      background:rgba(0,0,0,.45);
+      opacity:0;
+      transition:.4s;
+      pointer-events:none;
+    }
+
+    .gallery-item:hover::after{
+      opacity:1;
+    }
+
+    /* LIGHTBOX */
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.92);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:9999;
+      padding:30px;
+    }
+
+    .lightbox.active{
+      display:flex;
+    }
+
+    .lightbox img{
+      max-width:1000px;
+      width:100%;
+      max-height:90vh;
+      object-fit:contain;
+      border-radius:20px;
+    }
+
+    /* CONTACT */
+
+    .contact-wrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+    }
+
+    .contact-info p{
+      color:#c7c7c7;
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    .contact-line{
+      margin-top:30px;
+    }
+
+    .contact-line div{
+      margin-bottom:18px;
+      color:#d8d8d8;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    input,textarea{
+      background:#101723;
+      border:none;
+      padding:18px;
+      color:#fff;
+      border-radius:14px;
+      font-family:inherit;
+    }
+
+    textarea{
+      min-height:160px;
+      resize:none;
+    }
+
+    button{
+      border:none;
+      background:#ffb400;
+      color:#000;
+      padding:18px;
+      border-radius:14px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    button:hover{
+      transform:translateY(-2px);
+    }
+
+    footer{
+      padding:40px 8%;
+      border-top:1px solid rgba(255,255,255,.08);
+      text-align:center;
+      color:#9b9b9b;
+      line-height:1.8;
+    }
+
+    /* ==================== MOBILE MENU ==================== */
+
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #fff;
+  z-index: 1001;
+}
+
+/* Główny mobile menu - wysuwane z prawej */
+@media (max-width: 992px) {
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #111722;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 45px;
+    transition: 0.4s ease;
+    z-index: 1000;
+    border-left: 1px solid rgba(255,255,255,.1);
+    box-shadow: -5px 0 20px rgba(0,0,0,0.4);
+  }
+
+  .menu.active {
+    right: 0;
+  }
+
+  .menu a {
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  /* Nakładka przy otwartym menu */
+  .menu::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: -1;
+  }
+
+  .menu.active::before {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+/* Dodatkowe poprawki dla bardzo małych telefonów */
+@media (max-width: 480px) {
+  .menu {
+    width: 260px;
+  }
+  
+  .menu a {
+    font-size: 1.05rem;
+  }
+}
+
+    /* HAMBURGER */
+
+.menu-toggle{
+  display:none;
+  font-size:2rem;
+  cursor:pointer;
+  color:#fff;
+}
+
+/* TABLET */
+
+@media(max-width:950px){
+
+  section{
+    padding:90px 6%;
+  }
+
+  nav{
+    padding:18px 6%;
+  }
+
+  .hero{
+    padding:120px 6% 80px;
+    min-height:auto;
+  }
+
+  .hero h1{
+    font-size:3.2rem;
+  }
+
+  .hero p{
+    font-size:1rem;
+  }
+
+  .about-grid,
+  .contact-wrap,
+  .offer-row{
+    grid-template-columns:1fr;
+  }
+
+  .offer-row{
+    gap:20px;
+  }
+
+  .about-image img{
+    height:420px;
+  }
+
+  .floating-info{
+    left:20px;
+    bottom:20px;
+    width:220px;
+  }
+
+  .hero-bottom{
+    gap:25px;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  .menu-toggle{
+    display:block;
+    z-index:1001;
+  }
+
+  .menu{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:260px;
+    height:100vh;
+    background:#111722;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    transition:.4s;
+    z-index:1000;
+    border-left:1px solid rgba(255,255,255,.08);
+  }
+
+  .menu.active{
+    right:0;
+  }
+
+  .menu a{
+    font-size:1rem;
+  }
+
+  .hero{
+    text-align:left;
+  }
+
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.1;
+  }
+
+  .hero p{
+    line-height:1.7;
+  }
+
+  .hero-bottom{
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .hero-box{
+    width:100%;
+  }
+
+  .section-title{
+    margin-bottom:45px;
+  }
+
+  .section-title h2{
+    font-size:2rem;
+    line-height:1.2;
+  }
+
+  .why-list{
+    gap:20px;
+  }
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .gallery-item img{
+    height:240px;
+  }
+
+  .contact-wrap{
+    gap:40px;
+  }
+
+  input,
+  textarea,
+  button{
+    font-size:16px;
+  }
+
+  footer{
+    padding-bottom:80px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:480px){
+
+  .logo{
+    font-size:1.1rem;
+  }
+
+  .hero{
+    padding-top:110px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .hero small{
+    font-size:.7rem;
+    letter-spacing:2px;
+  }
+
+  .hero p{
+    font-size:.95rem;
+  }
+
+  .offer-row h3{
+    font-size:1.5rem;
+  }
+
+  .number{
+    font-size:2.2rem;
+  }
+
+  .floating-info{
+    position:relative;
+    left:0;
+    bottom:0;
+    margin-top:20px;
+    width:100%;
+  }
+
+  .lightbox{
+    padding:15px;
+  }
+
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- MENU -->
+
+  <header>
+    <nav>
+      <div class="logo">TORQUE<span>.</span></div>
+
+      <div class="menu-toggle" id="menu-toggle">
+      ☰
+      </div>
+
+
+      <div class="menu">
+        <a href="#onas" class="nav-link active">O nas</a>
+        <a href="#dlaczego" class="nav-link">Dlaczego my</a>
+        <a href="#oferta" class="nav-link">Oferta</a>
+        <a href="#galeria" class="nav-link">Galeria</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="onas">
+    <div class="container hero-content">
+
+      <small>Nowoczesny warsztat samochodowy</small>
+
+      <p>
+        Zajmujemy się diagnostyką, serwisem oraz naprawami mechanicznymi
+        samochodów osobowych i dostawczych. Bez przypadkowych części,
+        bez półśrodków i bez zostawiania auta „na przyszły tydzień”.
+        Stawiamy na konkrety, uczciwe podejście i porządnie wykonaną robotę.
+      </p>
+
+      <div class="hero-bottom">
+
+        <div class="hero-box">
+          <h3>12+</h3>
+          <span>lat doświadczenia</span>
+        </div>
+
+        <div class="hero-box">
+          <h3>1800+</h3>
+          <span>napraw rocznie</span>
+        </div>
+
+        <div class="hero-box">
+          <h3>100%</h3>
+          <span>indywidualnego podejścia</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DLACZEGO -->
+
+  <section class="why" id="dlaczego">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>Dlaczego właśnie my</span>
+        <h2>Bez marketingowych sloganów.</h2>
+      </div>
+
+      <div class="why-list">
+
+        <div class="why-item">
+          <div class="number">01</div>
+          <h3>Dokładna diagnostyka</h3>
+          <p>
+            Nie wymieniamy części „na ślepo”.
+            Najpierw sprawdzamy przyczynę problemu,
+            dopiero później przechodzimy do naprawy.
+          </p>
+        </div>
+
+        <div class="why-item">
+          <div class="number">02</div>
+          <h3>Normalny kontakt</h3>
+          <p>
+            Bez technicznego bełkotu i dziwnych kosztów po fakcie.
+            Wszystko tłumaczymy prostym językiem.
+          </p>
+        </div>
+
+        <div class="why-item">
+          <div class="number">03</div>
+          <h3>Nowoczesny sprzęt</h3>
+          <p>
+            Korzystamy z profesjonalnych urządzeń diagnostycznych
+            oraz sprawdzonych rozwiązań serwisowych.
+          </p>
+        </div>
+
+        <div class="why-item">
+          <div class="number">04</div>
+          <h3>Czysty warsztat</h3>
+          <p>
+            Dbamy nie tylko o samochody,
+            ale też o porządek i kulturę pracy.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- OFERTA -->
+
+  <section id="oferta">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>Nasza oferta</span>
+        <h2>Co robimy na co dzień</h2>
+      </div>
+
+      <div class="offer-layout">
+
+        <div class="offer-row">
+          <h3>Diagnostyka komputerowa</h3>
+          <p>
+            Kompleksowa analiza błędów silnika, elektroniki,
+            układów bezpieczeństwa oraz podzespołów odpowiedzialnych
+            za prawidłową pracę pojazdu. Szybko lokalizujemy problem,
+            dzięki czemu klient nie traci czasu i pieniędzy na przypadkowe naprawy.
+          </p>
+        </div>
+
+        <div class="offer-row">
+          <h3>Serwis klimatyzacji</h3>
+          <p>
+            Napełnianie, odgrzybianie, kontrola szczelności,
+            wymiana filtrów kabinowych oraz sprawdzenie wydajności układu.
+            Regularny serwis klimatyzacji wpływa nie tylko na komfort,
+            ale również na zdrowie kierowcy i pasażerów.
+          </p>
+        </div>
+
+        <div class="offer-row">
+          <h3>Naprawy mechaniczne</h3>
+          <p>
+            Zawieszenie, hamulce, wymiana rozrządu,
+            serwis eksploatacyjny oraz usuwanie usterek mechanicznych.
+            Pracujemy na sprawdzonych częściach i rozwiązaniach,
+            które naprawdę mają sens.
+          </p>
+        </div>
+
+        <div class="offer-row">
+          <h3>Wymiana części i serwis</h3>
+          <p>
+            Oleje, filtry, akumulatory, tarcze, klocki
+            oraz inne elementy eksploatacyjne. Doradzamy rozsądnie —
+            bez wciskania najdroższych opcji na siłę.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALERIA -->
+
+  <section class="gallery" id="galeria">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>Galeria warsztatu</span>
+        <h2>Codzienna praca od środka</h2>
+      </div>
+
+      <div class="gallery-grid">
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?fm=jpg&q=60&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+        <div class="gallery-item">
+          <img src="https://plus.unsplash.com/premium_photo-1663090140645-32b7d760853e?fm=jpg&q=60&w=1200&auto=format&fit=crop" alt="">
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- KONTAKT -->
+
+  <section id="kontakt">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>Kontakt</span>
+        <h2>Napisz lub zadzwoń</h2>
+      </div>
+
+      <div class="contact-wrap">
+
+        <div class="contact-info">
+
+          <p>
+            Jeśli masz problem z autem,
+            chcesz skonsultować usterkę albo po prostu zapytać o wycenę -
+            odezwij się.
+          </p>
+
+          <div class="contact-line">
+            <div>📍 ul. Warsztatowa 12, Warszawa</div>
+            <div>📞 +48 123 456 789</div>
+            <div>✉️ kontakt@torque-serwis.pl</div>
+            <div>🕒 Pon - Pt: 8:00 - 18:00</div>
+          </div>
+
+        </div>
+
+        <form>
+
+          <input type="text" placeholder="Imię">
+          <input type="email" placeholder="Adres e-mail">
+          <textarea placeholder="Napisz wiadomość"></textarea>
+
+          <button type="submit">Wyślij wiadomość</button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    Projekt demonstracyjny.<br>
+    Strona została stworzona wyłącznie w celach prezentacyjnych i portfolio.
+  </footer>
+
+  <!-- LIGHTBOX -->
+
+  <div class="lightbox" id="lightbox">
+    <img src="" alt="">
+  </div>
+
+  <script>
+
+    // ACTIVE MENU
+
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+
+      let current = "";
+
+      sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 200;
+        const sectionHeight = section.clientHeight;
+
+        if(scrollY >= sectionTop){
+          current = section.getAttribute("id");
+        }
+
+      });
+
+      navLinks.forEach(link => {
+
+        link.classList.remove("active");
+
+        if(link.getAttribute("href").includes(current)){
+          link.classList.add("active");
+        }
+
+      });
+
+    });
+
+    // GALLERY LIGHTBOX
+
+    const galleryImages = document.querySelectorAll(".gallery-item img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+
+    galleryImages.forEach(img => {
+
+      img.addEventListener("click", () => {
+        lightbox.classList.add("active");
+        lightboxImg.src = img.src;
+      });
+
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("active");
+    });
+
+    // MOBILE MENU
+
+const menuToggle = document.getElementById("menu-toggle");
+const menu = document.querySelector(".menu");
+
+menuToggle.addEventListener("click", () => {
+  menu.classList.toggle("active");
+});
+
+// zamykanie po kliknięciu
+
+document.querySelectorAll(".menu a").forEach(link => {
+
+  link.addEventListener("click", () => {
+    menu.classList.remove("active");
+  });
+
+});
+
+  </script>
+
+</body>
+</html>
